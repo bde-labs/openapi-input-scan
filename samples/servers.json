@@ -1,0 +1,38 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Server problems",
+    "version": "0.0.1"
+  },
+  "servers": [
+    {
+      "url": "http://10.0.0.5/api"
+    },
+    {
+      "url": "http://localhost:8080"
+    },
+    {
+      "url": "https://{host}.example.test/v1",
+      "variables": {
+        "host": {
+          "default": "api"
+        }
+      }
+    },
+    {
+      "url": "https://api.example.test/{stage}",
+      "variables": {
+        "stage": {
+          "default": "beta",
+          "enum": [
+            "prod"
+          ]
+        },
+        "zone": {
+          "enum": []
+        }
+      }
+    }
+  ],
+  "paths": {}
+}

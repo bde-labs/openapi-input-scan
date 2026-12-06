@@ -1,0 +1,76 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Reference problems",
+    "version": "0.0.1"
+  },
+  "servers": [
+    {
+      "url": "https://api.example.test"
+    }
+  ],
+  "paths": {
+    "/a": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://example.test/schema.json"
+                }
+              }
+            }
+          },
+          "201": {
+            "$ref": "../shared/created.json#/Created"
+          },
+          "202": {
+            "$ref": "/etc/marker.json"
+          },
+          "203": {
+            "$ref": "parts/accepted.json"
+          },
+          "204": {
+            "$ref": "#/components/responses/Nope"
+          },
+          "205": {
+            "$ref": "%2E%2E/hidden.json"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Node": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Node"
+            }
+          }
+        }
+      },
+      "Left": {
+        "type": "object",
+        "properties": {
+          "right": {
+            "$ref": "#/components/schemas/Right"
+          }
+        }
+      },
+      "Right": {
+        "type": "object",
+        "properties": {
+          "left": {
+            "$ref": "#/components/schemas/Left"
+          }
+        }
+      }
+    }
+  }
+}

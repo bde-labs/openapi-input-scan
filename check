@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Offline check for openapi-input-scan: unit tests, then the CLI on the committed sample files.
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+run() { python3 -B -m openapi_input_scan "$@" >/dev/null 2>&1; }
+run samples/clean.json || { echo "expected exit 0 for the clean sample"; fail=1; }
+for name in injection refs paths; do
+  run "samples/$name.json"; [ $? -eq 1 ] || { echo "expected exit 1 for samples/$name.json"; fail=1; }
+done
+run samples/servers.json; [ $? -eq 0 ] || { echo "expected exit 0 (warnings only) for samples/servers.json"; fail=1; }
+run README.md; [ $? -eq 2 ] || { echo "expected exit 2 for a file that is not JSON"; fail=1; }
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fail=1; fi
+exit $fail
