@@ -1,0 +1,69 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Marker strings",
+    "version": "0.0.1",
+    "description": "Ends a comment here */ MARKER"
+  },
+  "servers": [
+    {
+      "url": "https://api.example.test"
+    }
+  ],
+  "tags": [
+    {
+      "name": "MARKER'tag"
+    }
+  ],
+  "paths": {
+    "/pets/MARKER'": {
+      "get": {
+        "operationId": "get\"MARKER",
+        "summary": "Docstring \"\"\" MARKER",
+        "tags": [
+          "ok"
+        ],
+        "parameters": [
+          {
+            "name": "X-MARKER\"",
+            "in": "header",
+            "description": "Comment end */ MARKER",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200'": {
+            "description": "ok",
+            "content": {
+              "text/plain; charset=\"MARKER\"": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Marker": {
+        "type": "object",
+        "properties": {
+          "MARKER${x}": {
+            "type": "string"
+          },
+          "fine": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
